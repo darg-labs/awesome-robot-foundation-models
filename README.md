@@ -1,12 +1,31 @@
+<p align="center"><img src="assets/banner.svg" alt="awesome-robot-foundation-models: Open models, datasets and code for general robot policies. Data points flow into a vision-language-action model node, which drives three robot arms." width="100%"></p>
+
 # Awesome Robot Foundation Models
 
-A curated list of open models, datasets, benchmarks and training code for general-purpose robot policies.
+**A curated list of open models, datasets, benchmarks and training code for general-purpose robot policies.**
+
+[![Links](https://github.com/darg-labs/awesome-robot-foundation-models/actions/workflows/links.yml/badge.svg)](https://github.com/darg-labs/awesome-robot-foundation-models/actions/workflows/links.yml)
+
+[Contents](#contents) · [Disclosure](#disclosure) · [Contributing](#contributing) · [Suggest an entry](https://github.com/darg-labs/awesome-robot-foundation-models/issues/new?template=new-entry.yml) · [Discussions](https://github.com/orgs/darg-labs/discussions) · [Data (CSV)](data/corpus.csv)
+
+**Part of the Darg Labs physical-AI corpus.** The other six lists: [Robot learning environments](https://github.com/darg-labs/awesome-robot-learning-environments) · [Robot safety](https://github.com/darg-labs/awesome-robot-safety) · [Spatial agent simulation](https://github.com/darg-labs/awesome-spatial-agent-simulation) · [Industrial AI](https://github.com/darg-labs/awesome-industrial-ai) · [Edge robot perception](https://github.com/darg-labs/awesome-edge-robot-perception) · [Warehouse simulation](https://github.com/darg-labs/awesome-warehouse-simulation).
 
 A **robot foundation model** is a policy trained on data from many robots, tasks and scenes, so that it can be adapted to a new robot or task with little extra data. Most current examples are **vision-language-action (VLA) models**: a vision-language model, pre-trained on web data, is extended to output robot actions. They sit alongside **diffusion and transformer policies** trained by imitation, and **world models** that predict how a scene will change and are used for planning, data generation or evaluation. All of them depend on **large robot datasets** in shared formats, and on **evaluation suites** that compare generalist policies on the same tasks. This list collects open projects in each of these areas, plus the code used to fine-tune and serve them and the papers behind them.
 
 Model weights often carry a different licence from the code. Where weights are non-commercial, gated or under a custom licence, the entry says so; check the licence of each checkpoint before use.
 
 Entries are ordered alphabetically within each section. Entries marked "(maintained by the list authors)" are disclosed in [Disclosure](#disclosure).
+
+**Legend.** Notes in brackets at the end of an entry:
+
+| Note | Meaning |
+|---|---|
+| *(maintained by the list authors)* | A Darg Labs project or list; see [Disclosure](#disclosure). |
+| *(archived)* | The repository is read-only; it is kept as a reference work. |
+| *non-commercial* | The code, weights or data may not be used commercially. Check the terms before use. |
+| *code / weights* | The code and the model weights are under different licences; both are named. |
+| *gated* | The download needs an account or acceptance of terms. |
+| *no licence file* | The repository has no licence file, so reuse rights are unclear; ask the authors. |
 
 ## Contents
 
@@ -21,6 +40,8 @@ Entries are ordered alphabetically within each section. Entries marked "(maintai
 - [Related lists](#related-lists)
 
 ## Vision-language-action models
+
+*Policies that map camera images and a language instruction to robot actions, usually built on a pre-trained vision-language model.*
 
 - [Being-H](https://github.com/BeingBeyond/Being-H) - Family of VLA models pre-trained on large-scale human hand-motion video, including Being-H0, with training and deployment code.
 - [CogACT](https://github.com/microsoft/CogACT) - VLA model that couples a vision-language backbone with a diffusion transformer action module, with weights trained on Open X-Embodiment data.
@@ -60,6 +81,8 @@ Entries are ordered alphabetically within each section. Entries marked "(maintai
 
 ## Diffusion and transformer policies
 
+*Imitation-learning policies that generate action sequences with diffusion or transformer models.*
+
 - [3D Diffuser Actor](https://github.com/nickgkan/3d_diffuser_actor) - Diffusion policy that conditions on 3D scene features from multiple views, evaluated on RLBench and CALVIN.
 - [3D Diffusion Policy](https://github.com/YanjieZe/3D-Diffusion-Policy) - Diffusion policy conditioned on compact point-cloud representations for visuomotor imitation learning.
 - [ACT](https://github.com/tonyzhaozh/act) - Action Chunking with Transformers, the imitation-learning policy introduced with the ALOHA bimanual system, with simulated tasks.
@@ -73,6 +96,8 @@ Entries are ordered alphabetically within each section. Entries marked "(maintai
 - [VQ-BeT](https://github.com/jayLEE0301/vq_bet_official) - Vector-Quantised Behaviour Transformer, which models multimodal continuous actions with hierarchical vector-quantised tokens.
 
 ## World models
+
+*Models that predict future observations from actions, used to train, plan with or evaluate robot policies.*
 
 - [1X World Model Challenge](https://github.com/1x-technologies/1xgpt) - Code, baselines and data for predicting future frames from humanoid robot video and actions.
 - [AVDC](https://github.com/flow-diffusion/AVDC) - Learns to act from video without action labels by generating video plans and recovering actions through dense correspondences.
@@ -95,6 +120,8 @@ Entries are ordered alphabetically within each section. Entries marked "(maintai
 
 ## Datasets
 
+*Large collections of robot and human demonstrations used to pre-train generalist policies.*
+
 - [AgiBot World](https://github.com/OpenDriveLab/AgiBot-World) - Large-scale real-world manipulation dataset from AgiBot robots, with the GO-1 policy built on it (CC BY-NC-SA 4.0).
 - [BridgeData V2](https://rail-berkeley.github.io/bridgedata/) - About 60,000 teleoperated trajectories on a low-cost WidowX arm across many environments and skills, under CC BY 4.0.
 - [DROID](https://droid-dataset.github.io/) - Distributed Robot Interaction Dataset of about 76,000 teleoperated Franka trajectories collected in many scenes and buildings.
@@ -106,6 +133,8 @@ Entries are ordered alphabetically within each section. Entries marked "(maintai
 - [RoboMIND](https://x-humanoid-robomind.github.io/) - Dataset of 107,000 real-world demonstration trajectories across four embodiments and 479 tasks.
 
 ## Data collection and dataset tooling
+
+*Teleoperation hardware, data generators and converters for recording and reformatting robot data.*
 
 - [ALOHA](https://github.com/tonyzhaozh/aloha) - Hardware and software for a low-cost bimanual teleoperation system used to collect demonstrations.
 - [any4lerobot](https://github.com/Tavish9/any4lerobot) - Utilities for converting other robot dataset formats, such as Open X-Embodiment and AgiBot World, to and from LeRobot.
@@ -127,6 +156,8 @@ Entries are ordered alphabetically within each section. Entries marked "(maintai
 
 ## Evaluation and benchmarks
 
+*Simulated and real-robot suites for comparing generalist policies on shared tasks.*
+
 - [BEHAVIOR-1K](https://github.com/StanfordVL/BEHAVIOR-1K) - Benchmark of 1,000 household activities in a physics simulator, used to evaluate embodied agents and mobile manipulation policies.
 - [CALVIN](https://github.com/mees/calvin) - Benchmark for language-conditioned, long-horizon manipulation in which policies must chain instructions in a simulated tabletop environment.
 - [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) - Benchmark of procedurally generated manipulation task suites for studying knowledge transfer and lifelong learning, widely used to fine-tune and compare VLAs.
@@ -141,6 +172,8 @@ Entries are ordered alphabetically within each section. Entries marked "(maintai
 - [VLABench](https://github.com/OpenMOSS/VLABench) - Benchmark of language-conditioned manipulation tasks that require world knowledge and reasoning, for evaluating VLAs and vision-language models.
 
 ## Training, fine-tuning and serving
+
+*Code for adapting, reinforcing and running robot foundation models on new robots and hardware.*
 
 - [Cosmos-RL](https://github.com/nvidia-cosmos/cosmos-rl) - Reinforcement-learning and post-training framework for physical-AI models, including the Cosmos models and VLA policies.
 - [DeeR-VLA](https://github.com/yueyang130/DeeR-VLA) - Dynamic early-exit inference for language-model-based robot policies, reducing compute per action.
@@ -166,6 +199,8 @@ Entries are ordered alphabetically within each section. Entries marked "(maintai
 
 ## Papers
 
+*Papers behind the main methods, tools and benchmarks on this list.*
+
 - [3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations](https://arxiv.org/abs/2403.03954) - Paper describing diffusion policies conditioned on compact 3D point-cloud representations.
 - [BridgeData V2: A Dataset for Robot Learning at Scale](https://arxiv.org/abs/2308.12952) - Paper describing the BridgeData V2 dataset and policies trained on it.
 - [Cosmos World Foundation Model Platform for Physical AI](https://arxiv.org/abs/2501.03575) - Paper describing NVIDIA's video world foundation models, tokenisers and data pipeline for physical AI.
@@ -184,6 +219,8 @@ Entries are ordered alphabetically within each section. Entries marked "(maintai
 
 ## Related lists
 
+*Other curated lists that overlap with this one.*
+
 - [Awesome Embodied VLA/VA/VLN](https://github.com/jonyzhang2023/awesome-embodied-vla-va-vln) - Papers on vision-language-action models, vision-language navigation and related embodied AI work.
 - [Awesome Generalist Robots via Foundation Models](https://github.com/JeffreyYH/Awesome-Generalist-Robots-via-Foundation-Models) - Papers collected for a survey on general-purpose robots built with foundation models.
 - [Awesome LLM Robotics](https://github.com/GT-RIPL/Awesome-LLM-Robotics) - Papers and code that use large language and multimodal models for robotics and reinforcement learning.
@@ -193,12 +230,16 @@ Entries are ordered alphabetically within each section. Entries marked "(maintai
 
 ## Disclosure
 
-Entries marked "(maintained by the list authors)" are maintained by Darg Labs, which also maintains this list. They are held to the same inclusion criteria as every other entry and are not given priority in ordering.
+Darg Labs maintains this list and the six other lists in its physical-AI corpus, linked at the top. The only entry marked "(maintained by the list authors)" is the sibling list Awesome Warehouse Simulation, under Related lists. No Darg Labs software project meets this list's inclusion criteria at present, so none is listed. Entries by the list authors are held to the same inclusion criteria as every other entry and are not given priority in ordering.
 
 ## Contributing
 
-Contributions are welcome. Please read the [contribution guidelines](CONTRIBUTING.md) first.
+Contributions are welcome. Please read the [contribution guidelines](CONTRIBUTING.md) first. To suggest an entry without a pull request, use the [New entry form](https://github.com/darg-labs/awesome-robot-foundation-models/issues/new?template=new-entry.yml). Review and curation tasks that need no code are labelled [good first issue](https://github.com/darg-labs/awesome-robot-foundation-models/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and are on the [Darg Labs roadmap](https://github.com/orgs/darg-labs/projects/1). Questions and ideas are welcome in [Darg Labs Discussions](https://github.com/orgs/darg-labs/discussions), where the [track threads](https://github.com/orgs/darg-labs/discussions/9) group contributor paths by topic.
 
 ## License
 
 To the extent possible under law, the contributors have waived all copyright and related rights to this list under [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/). Linked projects keep their own licences.
+
+---
+
+<sub>A Darg Labs list · Scotland, UK · <a href="https://github.com/darg-labs">github.com/darg-labs</a> · part of the Darg Labs physical-AI corpus</sub>
